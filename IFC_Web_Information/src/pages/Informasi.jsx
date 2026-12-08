@@ -53,7 +53,7 @@ export default function Informasi() {
         <h3>Format & Sistem Pertandingan</h3>
         <h4>Babak Penyisihan</h4><List items={EVENT.format.penyisihan} />
         <h4>Babak Gugur</h4>
-        <List items={['Perdelapan Final (12 → 8 tim)', 'Perempat Final (8 → 4 tim)', 'Semifinal (4 → 2 tim) dan Final, plus perebutan Juara 3']} />
+        <List items={['Perempat Final (8 → 4 tim)', 'Semifinal (4 → 2 tim)', 'Final dan perebutan Juara 3']} />
         <h4>Waktu Pertandingan</h4><List items={EVENT.format.waktu} />
         <h4>Jika Imbang</h4><List items={EVENT.format.imbang} />
         <h4>Penentuan Peringkat Grup (berurutan)</h4>

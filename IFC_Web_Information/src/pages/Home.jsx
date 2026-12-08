@@ -44,8 +44,8 @@ export default function Home() {
 
       <main className="container">
         <div className="stats">
-          <div className="stat"><b>24</b><span>Total Tim</span></div>
-          <div className="stat"><b>6 Grup</b><span>Babak Penyisihan + Gugur</span></div>
+          <div className="stat"><b>{EVENT.totalTim}</b><span>Total Tim</span></div>
+          <div className="stat"><b>{EVENT.totalGrup} Grup</b><span>Babak Penyisihan + Gugur</span></div>
           <div className="stat"><b>{rupiah(EVENT.totalHadiah)}</b><span>Total Hadiah</span></div>
         </div>
         <div className="section-title">
