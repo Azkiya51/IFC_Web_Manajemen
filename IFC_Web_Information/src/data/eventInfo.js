@@ -21,8 +21,8 @@ export const EVENT = {
   batasDaftar: '16 Juli 2026',
 
   biaya: { pendaftaran: 550000, cicilanAwal: 275000, jaminan: 100000, denda: { wo: 100000, kuning: 15000, duaKuning: 30000, merah: 30000 } },
-  rekening: { bank: 'Bank Jago', no: '104318734323', an: 'Diah Khairunisa' },
-  kontak: [['Devi Aliyanti', '083877701686'], ['Rihadatul Fitriyah Ramadhani', '082396657804']],
+  rekening: { bank: 'Bank Jago', no: '00000000000', an: ' Khairunisa' },
+  kontak: [['Agung', '08387123456'], ['Rihana', '0822453458345']],
 
   tim: { pemain: 12, inti: 5, cadangan: 7, official: 3, total: 15 },
 
