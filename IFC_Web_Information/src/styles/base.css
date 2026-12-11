@@ -1,13 +1,141 @@
-/* base.css — variabel warna, reset, layout dasar, utilitas */
-:root{--bg:#0b0f1a;--bg2:#111827;--card:#fff;--blue:#1d4ed8;--blue2:#3b82f6;--text:#0f172a;--muted:#64748b;--line:#e2e8f0;--soft:#f1f5f9;--ok:#16a34a;--warn:#d97706;--bad:#dc2626}
-*{box-sizing:border-box;margin:0;padding:0}
-html{height:100%;scroll-behavior:smooth}
-body{font-family:"Inter",system-ui,Arial,sans-serif;background:var(--soft);color:var(--text);line-height:1.5;min-height:100vh}
-.app{display:flex;flex-direction:column;min-height:100vh}
-a{color:inherit;text-decoration:none}
-.container{max-width:1100px;margin:0 auto;padding:0 24px;width:100%}
-.view{flex:1 0 auto}
-footer{background:var(--bg);color:#94a3b8;font-size:13px;padding:22px 0;margin-top:auto;flex-shrink:0}
-/* utilitas */
-.mt-14{margin-top:14px}.mt-18{margin-top:18px}.mt-24{margin-top:24px}.my-10{margin:10px 0}
-.scroll{overflow-x:auto}
+:root {
+  --bg: #0b0f1a;
+  --bg2: #111827;
+  --card: #fff;
+  --blue: #1d4ed8;
+  --blue2: #3b82f6;
+  --text: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --soft: #f1f5f9;
+  --ok: #16a34a;
+  --warn: #d97706;
+  --bad: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", system-ui, Arial, sans-serif;
+  background: var(--soft);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+
+.view {
+  flex: 1 0 auto;
+}
+
+footer {
+  background: var(--bg);
+  color: #94a3b8;
+  font-size: 13px;
+  padding: 22px 0;
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+.mt-14 {
+  margin-top: 14px;
+}
+
+.mt-18 {
+  margin-top: 18px;
+}
+
+.mt-24 {
+  margin-top: 24px;
+}
+
+.my-10 {
+  margin: 10px 0;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+.view h1,
+.view h2,
+.view h3,
+.view h4,
+.view h5,
+.view h6 {
+  font-family: "Inter", system-ui, Arial, sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+  letter-spacing: -0.2px;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.view p,
+.view li,
+.view td {
+  font-family: "Inter", system-ui, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .view h1,
+  .view h2,
+  .view h3,
+  .view h4,
+  .view h5,
+  .view h6 {
+    font-size: 17px !important;
+  }
+
+  .view p,
+  .view li,
+  .view td {
+    font-size: 13px;
+  }
+}
+.hero h1,
+.hero h2,
+.hero h3,
+.hero h4,
+.hero h5,
+.hero h6 {
+  color: #ffffff !important;
+}
+
+.hero p {
+  color: #e2e8f0 !important;
+}
+
+.hero .countdown,
+.hero .countdown b,
+.hero .countdown span {
+  color: #ffffff !important;
+}
