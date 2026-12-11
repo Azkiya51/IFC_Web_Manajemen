@@ -26,6 +26,11 @@ export const EVENT = {
 
   tim: { pemain: 12, inti: 5, cadangan: 7, official: 3, total: 15 },
 
+  totalTim: 12,
+  totalGrup: 4,
+  timPerGrup: 3,
+  timLolos: 8,
+
   totalHadiah: 4500000,
   hadiah: [
     ['Juara 1', 'Rp 1.750.000 + Sertifikat + Piala + Merchandise'],
@@ -48,9 +53,9 @@ export const EVENT = {
 
   format: {
     penyisihan: [
-      '24 tim dibagi 6 grup (A–F), masing-masing 4 tim',
-      'Round robin: tiap tim bertemu sekali dengan tim lain di grupnya (3 laga)',
-      '2 tim teratas tiap grup (Juara & Runner-Up) lolos → 12 tim ke Perdelapan Final',
+      '12 tim dibagi 4 grup (A–D), masing-masing 3 tim',
+      'Round robin: tiap tim bertemu sekali dengan tim lain di grupnya (2 laga)',
+      '2 tim teratas tiap grup (Juara dan Runner-Up) lolos, total 8 tim ke Perempat Final',
     ],
     waktu: ['Babak grup: 2 × 10 menit (waktu kotor)', 'Semifinal & Final: 2 × 15 menit (waktu kotor)'],
     imbang: ['Imbang di Semifinal & Final → langsung adu penalti', 'Masih imbang setelah adu penalti → toss coin'],
