@@ -185,7 +185,13 @@ export function AppProvider({ children }) {
     },
 
     addMatch: async m => {
-      const payload = { ...m, babak: m.babak || 'Grup' }
+      const payload = {
+        ...m,
+        babak: m.babak || 'Grup',
+        paruh: m.paruh || 'Babak 1',
+        menit: m.menit || '00:00',
+        started_at: m.s === 'Berlangsung' ? new Date().toISOString() : null,
+      }
       const { data: inserted, error } = await supabase.from('matches').insert([payload]).select().single()
       if (error) {
         alert('Gagal menambah jadwal: ' + error.message)
@@ -215,20 +221,41 @@ export function AppProvider({ children }) {
     updateMatch: async (k, f, v) => {
       const target = st.M[k]
       if (!target) return
-      const val = f === 's' ? v : Math.max(0, +v)
+      const isTextField = ['s', 'menit', 'babak', 'paruh'].includes(f)
+      const val = isTextField ? v : Math.max(0, +v)
+      const nowIso = new Date().toISOString()
 
-      let nextM = at(st.M, k, m => ({ ...m, [f]: val }))
+      let nextM = at(st.M, k, m => ({
+        ...m,
+        [f]: val,
+        ...(f === 'paruh' ? { started_at: nowIso } : {}),
+      }))
+
       if (f === 's' && v === 'Berlangsung') {
         nextM = nextM.map((m, j) =>
-          j === k ? { ...m, l: '1' } : m.s === 'Berlangsung' ? { ...m, s: 'Akan Datang' } : m
+          j === k
+            ? { ...m, l: '1', paruh: m.paruh || 'Babak 1', started_at: nowIso }
+            : m.s === 'Berlangsung'
+              ? { ...m, s: 'Akan Datang', started_at: null }
+              : m
         )
+      } else if (f === 's' && v === 'Selesai') {
+        nextM = nextM.map((m, j) => (j === k ? { ...m, started_at: null } : m))
       }
+
       setSt(s => ({ ...s, M: nextM }))
 
       if (target.id) {
         if (f === 's' && v === 'Berlangsung') {
-          await supabase.from('matches').update({ s: 'Akan Datang' }).eq('s', 'Berlangsung')
-          await supabase.from('matches').update({ s: 'Berlangsung', l: '1' }).eq('id', target.id)
+          await supabase.from('matches').update({ s: 'Akan Datang', started_at: null }).eq('s', 'Berlangsung')
+          await supabase
+            .from('matches')
+            .update({ s: 'Berlangsung', l: '1', paruh: target.paruh || 'Babak 1', started_at: nowIso })
+            .eq('id', target.id)
+        } else if (f === 's' && v === 'Selesai') {
+          await supabase.from('matches').update({ s: 'Selesai', started_at: null }).eq('id', target.id)
+        } else if (f === 'paruh') {
+          await supabase.from('matches').update({ paruh: val, started_at: nowIso }).eq('id', target.id)
         } else {
           await supabase.from('matches').update({ [f]: val }).eq('id', target.id)
         }

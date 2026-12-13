@@ -4,13 +4,30 @@ import DataTable, { skor } from '../components/DataTable'
 
 export default function LiveScore() {
   const { M } = useApp()
-  const [sec, setSec] = useState(2700) // jam pertandingan demo (detik)
-  useEffect(() => {
-    const id = setInterval(() => setSec(s => s + 1), 1000)
-    return () => clearInterval(id)
-  }, [])
-  const clock = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`
+  const [now, setNow] = useState(Date.now())
+
   const live = M.find(m => m.s === 'Berlangsung')
+  const selesaiList = M.filter(m => m.s === 'Selesai')
+  const terakhirSelesai = selesaiList[selesaiList.length - 1]
+  const tampil = live || terakhirSelesai
+
+  useEffect(() => {
+    if (!live || live.paruh === 'Istirahat') return
+    const id = setInterval(() => setNow(Date.now()), 1000)
+    return () => clearInterval(id)
+  }, [live])
+
+  let clock = '00:00'
+  if (live) {
+    if (live.paruh === 'Istirahat') {
+      clock = 'ISTIRAHAT'
+    } else if (live.started_at) {
+      const diffSec = Math.max(0, Math.floor((now - new Date(live.started_at).getTime()) / 1000))
+      const mm = String(Math.floor(diffSec / 60)).padStart(2, '0')
+      const ss = String(diffSec % 60).padStart(2, '0')
+      clock = `${mm}:${ss}`
+    }
+  }
 
   return (
     <main className="view container">
@@ -18,15 +35,37 @@ export default function LiveScore() {
         <div className="card">
           <h2>Live Score</h2>
           <p className="sub">Hanya satu pertandingan berlangsung di Lapangan 1.</p>
-          {live ? (
+          {tampil ? (
             <div className="live">
-              <small>Lapangan 1</small>
-              <span className="badge">LIVE {clock}</span>
-              <div className="match"><b>{live.a}</b><span className="score">{live.x} - {live.y}</span><b>{live.b}</b></div>
+              <small style={{ fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                Lapangan 1 · {tampil.babak || 'Grup'}
+              </small>
+              <div style={{ fontSize: '0.85rem', color: '#64748b', marginTop: '2px', marginBottom: '6px' }}>
+                {live ? (live.paruh || 'Babak 1') : 'Pertandingan Berakhir'}
+              </div>
+              {live ? (
+                <span className="badge">
+                  {live.paruh === 'Istirahat' ? 'ISTIRAHAT' : `LIVE ${clock}`}
+                </span>
+              ) : (
+                <span className="badge" style={{ background: '#e2e8f0', color: '#334155' }}>
+                  SELESAI
+                </span>
+              )}
+              <div className="match">
+                <b>{tampil.a}</b>
+                <span className="score">{tampil.x} - {tampil.y}</span>
+                <b>{tampil.b}</b>
+              </div>
             </div>
-          ) : <p>Tidak ada pertandingan yang sedang berlangsung.</p>}
+          ) : (
+            <p>Tidak ada pertandingan yang sedang berlangsung.</p>
+          )}
           <h3 className="title-hasil">Hasil Pertandingan</h3>
-          <DataTable head={['Pertandingan', 'Skor']} rows={M.filter(m => m.s === 'Selesai').map(m => [`${m.a} vs ${m.b}`, skor(m)])} />
+          <DataTable
+            head={['Fase', 'Pertandingan', 'Skor']}
+            rows={selesaiList.map(m => [m.babak || 'Grup', `${m.a} vs ${m.b}`, skor(m)])}
+          />
         </div>
       </div>
     </main>
