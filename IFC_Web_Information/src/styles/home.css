@@ -1,21 +1,222 @@
-/* home.css — halaman Home (index.html) */
-.hero{background:linear-gradient(rgba(11,15,26,.85),rgba(11,15,26,.85)),url('../assets/ifc-1.jpg') no-repeat center/cover;color:#fff;padding:80px 0;width:100%}
-.hero .container{display:flex;flex-direction:column;align-items:flex-start}
-.hero h1{font-size:44px;line-height:1.15;max-width:520px}
-.hero p{color:#94a3b8;margin:14px 0 26px;max-width:460px}
-.hero .actions{display:flex;gap:12px}
-.countdown{margin-top:36px}
-.countdown h4{font-size:13px;color:#94a3b8;margin-bottom:8px}
-.timer{display:flex;gap:28px}
-.timer b{display:block;font-size:30px;color:var(--blue2)}
-.timer span{font-size:12px;color:#94a3b8}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:-30px auto 30px;position:relative}
-.stat{background:var(--bg2);color:#fff;border-radius:12px;padding:20px}
-.stat b{font-size:26px;display:block}
-.stat span{color:#94a3b8;font-size:13px}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}
-.section-title a{color:var(--blue);font-size:14px}
-.match{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:16px}
-.match .score{font-size:28px;font-weight:800}
-.match small{display:block;color:var(--muted);font-size:12px}
-@media(max-width:700px){.stats{grid-template-columns:1fr}.hero h1{font-size:32px}}
+
+.hero {
+  background: linear-gradient(rgba(11, 15, 26, 0.85), rgba(11, 15, 26, 0.85)),
+    url('../assets/ifc-1.jpg') no-repeat center / cover;
+  color: #fff;
+  padding: 80px 0;
+  width: 100%;
+}
+
+.hero .container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero h1 {
+  font-size: 44px;
+  line-height: 1.15;
+  max-width: 520px;
+}
+
+.hero p {
+  color: #94a3b8;
+  margin: 14px 0 26px;
+  max-width: 460px;
+}
+
+.hero .actions {
+  display: flex;
+  gap: 12px;
+}
+
+.countdown {
+  margin-top: 36px;
+}
+
+.countdown h4 {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 8px;
+}
+
+.timer {
+  display: flex;
+  gap: 28px;
+}
+
+.timer b {
+  display: block;
+  font-size: 30px;
+  color: var(--blue2);
+}
+
+.timer span {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: -30px auto 30px;
+  position: relative;
+}
+
+.stat {
+  background: var(--bg2);
+  color: #fff;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.stat b {
+  font-size: 26px;
+  display: block;
+}
+
+.stat span {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0 12px;
+}
+
+.section-title a {
+  color: var(--blue);
+  font-size: 14px;
+}
+
+.match {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.match .score {
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.match small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero {
+    padding: 64px 0 48px;
+  }
+
+  .hero .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+    line-height: 1.2;
+    max-width: 100%;
+  }
+
+  .hero p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 14px 0 22px;
+  }
+
+  .hero .actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .hero .actions .btn {
+    text-align: center;
+  }
+
+  .countdown {
+    margin-top: 28px;
+    width: 100%;
+  }
+
+  .timer {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .timer b {
+    font-size: 25px;
+  }
+
+  .timer span {
+    font-size: 11px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: -20px auto 24px;
+  }
+
+  .stat {
+    padding: 18px;
+  }
+
+  .stat b {
+    font-size: 23px;
+    overflow-wrap: anywhere;
+  }
+
+  .section-title {
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .section-title h3 {
+    font-size: 17px;
+  }
+
+  .match {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .match .score {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero .actions .btn {
+    width: 100%;
+  }
+
+  .timer {
+    gap: 8px;
+  }
+
+  .timer b {
+    font-size: 22px;
+  }
+}

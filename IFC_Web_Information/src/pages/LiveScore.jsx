@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react'
 import { useApp } from '../context/AppContext'
 import DataTable, { skor } from '../components/DataTable'
@@ -30,7 +31,7 @@ export default function LiveScore() {
   }
 
   return (
-    <main className="view container">
+    <main className="view container live-score-page">
       <div className="mt-24">
         <div className="card">
           <h2>Live Score</h2>
